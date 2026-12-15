@@ -138,4 +138,22 @@ if __name__ == "__main__":
             return
 
     print("Student not found!")
+
+    def delete_student():
+
+    students = read_students()
+
+    sid = input("Enter Student ID to delete: ").strip()
+
+    updated_students = [
+        s for s in students if s["ID"] != sid
+    ]
+
+    if len(updated_students) == len(students):
+        print("Student not found!")
+        return
+
+    save_students(updated_students)
+
+    print("Student deleted successfully!")
     
