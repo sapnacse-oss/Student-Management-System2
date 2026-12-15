@@ -86,4 +86,56 @@ if __name__ == "__main__":
         print("Name:", s["Name"])
         print("Semester:", s["Semester"])
         print("Department:", s["Department"])
+
+        def search_student():
+
+    students = read_students()
+
+    sid = input("Enter Student ID to search: ").strip()
+
+    for s in students:
+
+        if s["ID"] == sid:
+
+            print("\nStudent Found!")
+            print("ID:", s["ID"])
+            print("Name:", s["Name"])
+            print("Semester:", s["Semester"])
+            print("Department:", s["Department"])
+
+            return
+
+    print("Student not found!")
+
+    def update_student():
+
+    students = read_students()
+
+    sid = input("Enter Student ID to update: ").strip()
+
+    for s in students:
+
+        if s["ID"] == sid:
+
+            print("Current student details:")
+            print(s)
+
+            name = input("Enter New Name: ").strip()
+            semester = input("Enter New Semester: ").strip()
+            department = input("Enter New Department: ").strip()
+
+            if not name or not semester or not department:
+                print("All fields are mandatory!")
+                return
+
+            s["Name"] = name
+            s["Semester"] = semester
+            s["Department"] = department
+
+            save_students(students)
+
+            print("Student updated successfully!")
+            return
+
+    print("Student not found!")
     
