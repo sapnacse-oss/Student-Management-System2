@@ -25,7 +25,6 @@ def read_students():
 def save_students(students):
     with open(FILE_NAME, "w", newline="") as file:
         fieldnames = ["ID", "Name", "Semester", "Department"]
-
         writer = csv.DictWriter(file, fieldnames=fieldnames)
         writer.writeheader()
         writer.writerows(students)
@@ -33,7 +32,6 @@ def save_students(students):
 
 # Add student
 def add_student():
-
     students = read_students()
 
     sid = input("Enter Student ID: ").strip()
@@ -59,19 +57,13 @@ def add_student():
     }
 
     students.append(student)
-
     save_students(students)
 
     print("Student added successfully!")
 
 
-if __name__ == "__main__":
-    initialize_file()
-    add_student()
-
-
-    def display_students():
-
+# Display students
+def display_students():
     students = read_students()
 
     if not students:
@@ -87,36 +79,33 @@ if __name__ == "__main__":
         print("Semester:", s["Semester"])
         print("Department:", s["Department"])
 
-        def search_student():
 
+# Search student
+def search_student():
     students = read_students()
 
     sid = input("Enter Student ID to search: ").strip()
 
     for s in students:
-
         if s["ID"] == sid:
-
             print("\nStudent Found!")
             print("ID:", s["ID"])
             print("Name:", s["Name"])
             print("Semester:", s["Semester"])
             print("Department:", s["Department"])
-
             return
 
     print("Student not found!")
 
-    def update_student():
 
+# Update student
+def update_student():
     students = read_students()
 
     sid = input("Enter Student ID to update: ").strip()
 
     for s in students:
-
         if s["ID"] == sid:
-
             print("Current student details:")
             print(s)
 
@@ -139,8 +128,9 @@ if __name__ == "__main__":
 
     print("Student not found!")
 
-    def delete_student():
 
+# Delete student
+def delete_student():
     students = read_students()
 
     sid = input("Enter Student ID to delete: ").strip()
@@ -157,10 +147,10 @@ if __name__ == "__main__":
 
     print("Student deleted successfully!")
 
-    def main():
 
+# Main menu
+def main():
     while True:
-
         print("\n===== STUDENT MANAGEMENT SYSTEM =====")
         print("1. Add Student")
         print("2. Display Students")
@@ -194,7 +184,7 @@ if __name__ == "__main__":
             print("Invalid choice! Please try again.")
 
 
+# Program execution starts here
 if __name__ == "__main__":
     initialize_file()
     main()
-    
