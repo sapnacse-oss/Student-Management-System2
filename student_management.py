@@ -68,4 +68,22 @@ def add_student():
 if __name__ == "__main__":
     initialize_file()
     add_student()
+
+
+    def display_students():
+
+    students = read_students()
+
+    if not students:
+        print("No student records found!")
+        return
+
+    print("\n----- STUDENT DETAILS -----")
+
+    for s in students:
+        print("-------------------------")
+        print("ID:", s["ID"])
+        print("Name:", s["Name"])
+        print("Semester:", s["Semester"])
+        print("Department:", s["Department"])
     
